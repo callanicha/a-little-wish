@@ -1,0 +1,61 @@
+:root{--pink:#E9CCD8;--ink:#2B2726;--black:#0b0a0a;--script:"Pinyon Script","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--pink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1px solid var(--pink);outline-offset:6px}
+#scene{position:relative;height:100%}
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* envelope: --w drives every size */
+#intro{--w:min(84vw,420px,78vh);gap:calc(var(--w)*.14);padding:16px}
+#envelope{position:relative;display:block;width:var(--w);height:calc(var(--w)*.7);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.layer,.mini{position:absolute;display:block}
+.back{inset:0;background:#cfaebb;border-radius:4px;box-shadow:0 24px 50px -14px #000b}
+.front{inset:0;width:100%;height:100%;z-index:3;filter:drop-shadow(0 -2px 4px #2b272633)}
+.mini{z-index:2;width:52%;left:24%;top:3.5%;transition:transform 1.3s cubic-bezier(.45,0,.25,1)}
+.mini img{display:block;width:100%;height:auto;opacity:0;transition:opacity .3s .5s}
+.flap{z-index:4;left:0;top:0;width:100%;height:64.3%;transform-origin:50% 0;transform:perspective(1100px) rotateX(0deg);transition:transform 1.1s cubic-bezier(.5,0,.3,1),z-index 0s .55s;filter:drop-shadow(0 4px 5px #2b272640)}
+.flap svg{display:block;width:100%;height:100%}
+.bow{position:absolute;z-index:5;width:46%;left:27%;top:45%;overflow:visible;filter:drop-shadow(0 5px 4px #0006);transition:opacity .7s .35s}
+.bow .loop,.bow .tail,.bow .knot{transform-origin:100px 54px;transition:transform .9s cubic-bezier(.4,0,.3,1)}
+
+.words{text-align:center;transition:opacity .5s}
+.script{font-family:var(--script);font-size:clamp(2rem,9vw,2.6rem);line-height:1.2}
+.hint{font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:.08em;opacity:.7;margin-top:6px}
+#intro .hint{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+
+/* opening, in order: ribbon, flap, card, envelope fades */
+.opening #envelope{animation:none;cursor:default}
+.opening .words{opacity:0}
+.opening .bow{opacity:0}
+.opening .loop.left{transform:rotate(-24deg) scale(.35)}
+.opening .loop.right{transform:rotate(24deg) scale(.35)}
+.opening .tail.left{transform:translate(-22px,44px) rotate(22deg)}
+.opening .tail.right{transform:translate(22px,44px) rotate(-22deg)}
+.opened .flap{z-index:1;transform:perspective(1100px) rotateX(180deg)}
+.opened .mini img{opacity:1;transition:none}
+.rising .mini{transform:translateY(-78%)}
+.leaving .back,.leaving .front,.leaving .flap{opacity:0;transform-box:border-box;transition:opacity .9s}
+
+/* letter */
+#letter{z-index:2;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#viewer{overflow:hidden;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#viewer.zoomed{cursor:grab}
+#viewer:focus-visible{outline-offset:-4px}
+#card{display:block;max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:50% 50%;-webkit-user-drag:none;filter:drop-shadow(0 18px 30px #0008)}
+#card.smooth{transition:transform .45s cubic-bezier(.3,0,.2,1)}
+footer{position:relative;z-index:1;text-align:center;padding:6px 16px 14px;transition:opacity .6s}
+footer .hint{font-size:.9rem;margin:0}
+#again{font-family:var(--serif);font-style:italic;font-size:1rem;padding:10px 16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;opacity:.85}
+.arriving footer{opacity:0;pointer-events:none}
+
+.instant *{transition:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #letter{animation:fade .4s ease!important}
+  @keyframes fade{from{opacity:0}}
+}

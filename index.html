@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2726">
+<title>A Little Wish for You — 2027</title>
+<meta name="description" content="A little letter, sealed with a ribbon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="scene">
+
+  <section id="intro">
+    <button id="envelope" type="button" aria-label="A little wish for you. Open the envelope">
+      <span class="layer back"></span>
+      <span class="mini"><img id="miniCard" src="card.png" alt=""></span>
+
+      <svg class="layer front" viewBox="0 0 400 280" aria-hidden="true">
+        <path fill="#e2c6d1" d="M0 0 L200 162 L0 280Z"/>
+        <path fill="#e2c6d1" d="M400 0 L200 162 L400 280Z"/>
+        <path fill="#e9ccd8" d="M0 280 L176 138 Q200 120 224 138 L400 280Z"/>
+        <path fill="none" stroke="#2b2726" stroke-opacity=".28" stroke-dasharray="1 6" stroke-width="2" stroke-linecap="round" d="M16 275 L180 144 Q200 129 220 144 L384 275"/>
+      </svg>
+
+      <span class="layer flap">
+        <svg viewBox="0 0 400 180" aria-hidden="true">
+          <path fill="#e9ccd8" d="M0 0 H400 L226 158 Q200 180 174 158Z"/>
+          <path id="lace" fill="none" stroke="#2b2726" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11" d="M24 9 L180 150 Q200 166 220 150 L376 9"/>
+          <path fill="none" stroke="#2b2726" stroke-opacity=".3" stroke-width="1" d="M44 9 L184 136 Q200 149 216 136 L356 9"/>
+        </svg>
+      </span>
+
+      <svg class="bow" viewBox="0 0 200 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#050505"/><stop offset=".45" stop-color="#4a4341"/>
+            <stop offset=".62" stop-color="#111"/><stop offset="1" stop-color="#000"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#satin)">
+          <path class="tail left" d="M94 56 C80 78 64 92 60 134 L70 126 L77 136 C78 102 92 82 104 60Z"/>
+          <path class="tail right" d="M106 56 C120 78 136 92 140 134 L130 126 L123 136 C122 102 108 82 96 60Z"/>
+          <path class="loop left" fill-rule="evenodd" d="M96 48 C70 22 26 6 18 34 C10 66 56 72 96 58Z M84 49 C62 34 34 24 30 40 C28 56 60 59 84 53Z"/>
+          <path class="loop right" fill-rule="evenodd" d="M104 48 C130 22 174 6 182 34 C190 66 144 72 104 58Z M116 49 C138 34 166 24 170 40 C172 56 140 59 116 53Z"/>
+          <rect class="knot" x="89" y="43" width="22" height="20" rx="8"/>
+        </g>
+      </svg>
+    </button>
+
+    <div class="words" aria-hidden="true">
+      <p class="script">A little wish for you</p>
+      <p class="hint">Tap to open</p>
+    </div>
+  </section>
+
+  <section id="letter" hidden>
+    <div id="viewer" tabindex="0" role="button" aria-label="Your letter. Press Enter to zoom, arrow keys to move, Escape to fit">
+      <img id="card" src="card.png" width="1080" height="1350" draggable="false"
+           alt="A Little Wish for You, 2027. Thank you for being part of my 2026. And if you are reading this, I hope you'll be part of my 2027 and many more years to come. Even if adulthood takes us in different directions, even if distance separates us and our busy lives make it harder to find time for each other, I hope nothing between us will change. And perhaps, one day, our paths will cross again on the other side of the rainbow. Until then, please stay healthy, take good care of yourself, and may all your wishes come true. I hope the coming year treats you gently and brings you all the happiness you deserve. With love, Calla.">
+    </div>
+    <footer>
+      <p class="hint" id="zoomHint">Tap the letter to read closer</p>
+      <button id="again" type="button">Open again</button>
+    </footer>
+  </section>
+
+</main>
+<noscript><img src="card.png" alt="A Little Wish for You, 2027, from Calla" style="display:block;max-width:100%;margin:auto"></noscript>
+<script src="script.js"></script>
+</body>
+</html>
